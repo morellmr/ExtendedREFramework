@@ -110,7 +110,7 @@
       <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Gets Errors from a Local (not databse or data service) source.&#xD;&#xA;&#xD;&#xA;INPUT:&#xD;&#xA;in_Config&#xD;&#xA;in_Exception: Full Exception&#xD;&#xA;&#xD;&#xA;OUTPUT:&#xD;&#xA;&#xD;&#xA;out_ErrorCode: Error Code (X-XXXX-XXXX-XXXX)&#xD;&#xA;out_ErrorMessage: Description of the error" DisplayName="GetLocalErrors" sap:VirtualizedContainerService.HintSize="617,1412" sap2010:WorkflowViewState.IdRef="Sequence_62">
+  <Sequence sap2010:Annotation.AnnotationText="Gets Errors from a Local (not databse or data service) source.&#xA;&#xA;INPUT:&#xA;in_Config&#xA;in_Exception: Full Exception&#xA;&#xA;OUTPUT:&#xA;&#xA;out_ErrorCode: Error Code (X-XXXX-XXXX-XXXX)&#xA;out_ErrorMessage: Description of the error" DisplayName="GetLocalErrors" sap:VirtualizedContainerService.HintSize="1207,1179" sap2010:WorkflowViewState.IdRef="Sequence_62">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="dtErrors" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtFiltered" />
@@ -121,9 +121,9 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:Comment sap:VirtualizedContainerService.HintSize="555,56" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Using Local Excel File for Errors" />
-    <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtErrors]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="555,88" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="ErrorCodes" WorkbookPath="[in_Config(&quot;ErrorCodePath&quot;).ToString]" />
-    <ui:FilterDataTable DataTable="[dtErrors]" DisplayName="Filter Data Table Error Code" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="555,161" sap2010:WorkflowViewState.IdRef="FilterDataTable_2" OutputDataTable="[dtFiltered]" SelectColumnsMode="Remove">
+    <ui:Comment sap:VirtualizedContainerService.HintSize="547,88" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Using Local Excel File for Errors" />
+    <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dtErrors]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="547,120" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="ErrorCodes" WorkbookPath="[in_Config(&quot;ErrorCodePath&quot;).ToString]" />
+    <ui:FilterDataTable DataTable="[dtErrors]" DisplayName="Filter Data Table Error Code" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="547,193" sap2010:WorkflowViewState.IdRef="FilterDataTable_2" OutputDataTable="[dtFiltered]" SelectColumnsMode="Remove">
       <ui:FilterDataTable.Filters>
         <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
           <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
@@ -142,15 +142,15 @@
         </scg:List>
       </ui:FilterDataTable.SelectColumns>
     </ui:FilterDataTable>
-    <If Condition="[dtFiltered.RowCount &gt; 0]" DisplayName="If Error exists" sap:VirtualizedContainerService.HintSize="555,714" sap2010:WorkflowViewState.IdRef="If_22">
+    <If Condition="[dtFiltered.RowCount &gt; 0]" DisplayName="If Error exists" sap:VirtualizedContainerService.HintSize="547,683" sap2010:WorkflowViewState.IdRef="If_22">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="521,266" sap2010:WorkflowViewState.IdRef="Sequence_63">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="513,261" sap2010:WorkflowViewState.IdRef="Sequence_63">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign sap2010:Annotation.AnnotationText="If using this branch, change the source of error code acordingly" DisplayName="Multiple Assign Default" sap:VirtualizedContainerService.HintSize="479,178" sap2010:WorkflowViewState.IdRef="MultipleAssign_5">
+          <ui:MultipleAssign sap2010:Annotation.AnnotationText="If using this branch, change the source of error code acordingly" DisplayName="Multiple Assign Default" sap:VirtualizedContainerService.HintSize="479,201" sap2010:WorkflowViewState.IdRef="MultipleAssign_5">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_9">
@@ -180,13 +180,13 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="521,266" sap2010:WorkflowViewState.IdRef="Sequence_64">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="513,261" sap2010:WorkflowViewState.IdRef="Sequence_64">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:MultipleAssign sap2010:Annotation.AnnotationText="If using this branch, change the source of error code acordingly" DisplayName="Multiple Assign Default" sap:VirtualizedContainerService.HintSize="479,178" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
+          <ui:MultipleAssign sap2010:Annotation.AnnotationText="If using this branch, change the source of error code acordingly" DisplayName="Multiple Assign Default" sap:VirtualizedContainerService.HintSize="479,201" sap2010:WorkflowViewState.IdRef="MultipleAssign_6">
             <ui:MultipleAssign.AssignOperations>
               <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
                 <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_11">

@@ -118,7 +118,7 @@
       <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Use this workflow if this process is not the last one before reporting.&#xA;&#xA;Add a transaction item to a queue in Orchestrator. Checks that the transaction item is unique (by Reference) and also adds the data to the database table (XXXX_Main). The item is marked as failed immediately so it shows in the final report.&#xA;&#xA;If item cannot be added to queue, it will delete the record in the database&#xA;" DisplayName="Add Failed Item" sap:VirtualizedContainerService.HintSize="804,5127" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Use this workflow if this process is not the last one before reporting.&#xA;&#xA;Add a transaction item to a queue in Orchestrator. Checks that the transaction item is unique (by Reference) and also adds the data to the database table (XXXX_Main). The item is marked as failed immediately so it shows in the final report.&#xA;&#xA;If item cannot be added to queue, it will delete the record in the database&#xA;" DisplayName="Add Failed Item" sap:VirtualizedContainerService.HintSize="1207,4983" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:Dictionary(x:String, x:Object)" Name="TransactionItemData" />
     </Sequence.Variables>
@@ -128,9 +128,9 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message Add Failed Item" sap:VirtualizedContainerService.HintSize="742,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Adding failed item&quot;]" />
-    <ui:Comment DisplayName="Comment Add transaction item" sap:VirtualizedContainerService.HintSize="742,75" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Add or modify transaction item data as required" />
-    <ui:MultipleAssign DisplayName="Multiple Assign Item Data" sap:VirtualizedContainerService.HintSize="742,147" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:LogMessage DisplayName="Log Message Add Failed Item" sap:VirtualizedContainerService.HintSize="658,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Adding failed item&quot;]" />
+    <ui:Comment DisplayName="Comment Add transaction item" sap:VirtualizedContainerService.HintSize="658,107" sap2010:WorkflowViewState.IdRef="Comment_2" Text="// Add or modify transaction item data as required" />
+    <ui:MultipleAssign DisplayName="Multiple Assign Item Data" sap:VirtualizedContainerService.HintSize="658,179" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
@@ -152,47 +152,47 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <If Condition="[CBool(in_Config(&quot;EnforceSecondDataSource&quot;))]" DisplayName="If Enforce Second Data Source" sap:VirtualizedContainerService.HintSize="742,2063" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[CBool(in_Config(&quot;EnforceSecondDataSource&quot;))]" DisplayName="If Enforce Second Data Source" sap:VirtualizedContainerService.HintSize="658,2138" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="708,1881" sap2010:WorkflowViewState.IdRef="Sequence_13">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="622,1879" sap2010:WorkflowViewState.IdRef="Sequence_13">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <If Condition="[CBool(in_Config(&quot;UseDB&quot;))]" DisplayName="If Use DB" sap:VirtualizedContainerService.HintSize="666,1396" sap2010:WorkflowViewState.IdRef="If_3">
+          <If Condition="[CBool(in_Config(&quot;UseDB&quot;))]" DisplayName="If Use DB" sap:VirtualizedContainerService.HintSize="588,1399" sap2010:WorkflowViewState.IdRef="If_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="632,1183" sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="554,1140" sap2010:WorkflowViewState.IdRef="Sequence_9">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:RetryScope DisplayName="Retry Create Item in DB" sap:VirtualizedContainerService.HintSize="590,1095" sap2010:WorkflowViewState.IdRef="RetryScope_3">
+                <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Create Item in DB" sap:VirtualizedContainerService.HintSize="520,1080" sap2010:WorkflowViewState.IdRef="RetryScope_3">
                   <ui:RetryScope.ActivityBody>
                     <ActivityAction>
-                      <Sequence sap2010:Annotation.AnnotationText="By default we will update the same table but this can be changed to insert to a new table (comment this activity and replace it with the next)" DisplayName="Action Retry Create item db" sap:VirtualizedContainerService.HintSize="548,920" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <Sequence sap2010:Annotation.AnnotationText="By default we will update the same table but this can be changed to insert to a new table (comment this activity and replace it with the next)" DisplayName="Action Retry Create item db" sap:VirtualizedContainerService.HintSize="486,856" sap2010:WorkflowViewState.IdRef="Sequence_8">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <r:UpdateItemData sap:VirtualizedContainerService.HintSize="486,243" sap2010:WorkflowViewState.IdRef="UpdateItemData_1" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemData="[TransactionItemData]" in_TransactionItemReference="[in_Reference]" />
-                        <ui:CommentOut DisplayName="Commented Insert Item" sap:VirtualizedContainerService.HintSize="486,484" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                        <r:UpdateItemData sap:VirtualizedContainerService.HintSize="452,275" sap2010:WorkflowViewState.IdRef="UpdateItemData_1" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemData="[TransactionItemData]" in_TransactionItemReference="[in_Reference]" />
+                        <ui:CommentOut DisplayName="Commented Insert Item" sap:VirtualizedContainerService.HintSize="452,479" sap2010:WorkflowViewState.IdRef="CommentOut_1">
                           <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,405" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,377" sap2010:WorkflowViewState.IdRef="Sequence_15">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <r:InsertItemData DisplayName="InsertItemData DB" sap:VirtualizedContainerService.HintSize="388,294" sap2010:WorkflowViewState.IdRef="InsertItemData_2" in_CheckReference="True" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemData="[TransactionItemData]" in_TransactionItemReference="[in_Reference]" />
+                              <r:InsertItemData DisplayName="InsertItemData DB" sap:VirtualizedContainerService.HintSize="382,317" sap2010:WorkflowViewState.IdRef="InsertItemData_2" in_CheckReference="True" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemData="[TransactionItemData]" in_TransactionItemReference="[in_Reference]" />
                             </Sequence>
                           </ui:CommentOut.Body>
                         </ui:CommentOut>
@@ -212,27 +212,33 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_10" />
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
             </If.Else>
           </If>
-          <If sap2010:Annotation.AnnotationText="" Condition="[CBool(in_Config(&quot;UseDataServiceItem&quot;))]" DisplayName="If Use Data Service" sap:VirtualizedContainerService.HintSize="666,357" sap2010:WorkflowViewState.IdRef="If_4">
+          <If sap2010:Annotation.AnnotationText="" Condition="[CBool(in_Config(&quot;UseDataServiceItem&quot;))]" DisplayName="If Use Data Service" sap:VirtualizedContainerService.HintSize="588,420" sap2010:WorkflowViewState.IdRef="If_4">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <If.Then>
-              <Sequence sap:VirtualizedContainerService.HintSize="376,144" sap2010:WorkflowViewState.IdRef="Sequence_11">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="Sequence_11">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:Comment DisplayName="Comment Add DService Entity" sap:VirtualizedContainerService.HintSize="334,56" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Add the data service entity" />
+                <ui:Comment DisplayName="Comment Add DService Entity" sap:VirtualizedContainerService.HintSize="382,79" sap2010:WorkflowViewState.IdRef="Comment_1" Text="// Add the data service entity" />
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_12">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -244,7 +250,7 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="300,81.33333333333333" sap2010:WorkflowViewState.IdRef="Sequence_14">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_14">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -253,7 +259,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <TryCatch DisplayName="Try Adding Queue Item" sap:VirtualizedContainerService.HintSize="742,2313" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Adding Queue Item" sap:VirtualizedContainerService.HintSize="658,2291" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -261,10 +267,10 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
       <TryCatch.Try>
-        <ui:RetryScope DisplayName="Retry Add Queue Item" sap:VirtualizedContainerService.HintSize="652,2084" sap2010:WorkflowViewState.IdRef="RetryScope_2">
+        <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Add Queue Item" sap:VirtualizedContainerService.HintSize="620,2040" sap2010:WorkflowViewState.IdRef="RetryScope_2">
           <ui:RetryScope.ActivityBody>
             <ActivityAction>
-              <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="610,1908.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="586,1839" sap2010:WorkflowViewState.IdRef="Sequence_3">
                 <Sequence.Variables>
                   <Variable x:TypeArguments="ui:QueueItem" Name="tITem" />
                 </Sequence.Variables>
@@ -273,20 +279,20 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:AddTransactionItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Add Transaction Item To Queue" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="548,197.33333333333334" sap2010:WorkflowViewState.IdRef="AddTransactionItem_2" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tITem]">
+                <ui:AddTransactionItem ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Add Transaction Item To Queue" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="552,175" sap2010:WorkflowViewState.IdRef="AddTransactionItem_2" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tITem]">
                   <ui:AddTransactionItem.TransactionInformation>
                     <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                   </ui:AddTransactionItem.TransactionInformation>
                 </ui:AddTransactionItem>
-                <If Condition="[in_ErrorType.ToLower.Contains(&quot;business&quot;)]" DisplayName="If Error Business" sap:VirtualizedContainerService.HintSize="548,1560.6666666666667" sap2010:WorkflowViewState.IdRef="If_1">
+                <If Condition="[in_ErrorType.ToLower.Contains(&quot;business&quot;)]" DisplayName="If Error Business" sap:VirtualizedContainerService.HintSize="552,1604" sap2010:WorkflowViewState.IdRef="If_1">
                   <If.Then>
-                    <Sequence sap:VirtualizedContainerService.HintSize="376,336.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,274" sap2010:WorkflowViewState.IdRef="Sequence_4">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status ErrorBusiness" ErrorType="Business" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="334,249.33333333333334" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tITem]">
+                      <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status ErrorBusiness" ErrorType="Business" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="382,214" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_1" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tITem]">
                         <ui:SetTransactionStatus.Analytics>
                           <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                         </ui:SetTransactionStatus.Analytics>
@@ -297,7 +303,7 @@
                     </Sequence>
                   </If.Then>
                   <If.Else>
-                    <Sequence sap:VirtualizedContainerService.HintSize="514,1376.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="518,1169" sap2010:WorkflowViewState.IdRef="Sequence_5">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="ui:QueueItem" Name="tItemRetry" />
                       </Sequence.Variables>
@@ -306,7 +312,7 @@
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status Error System" ErrorType="Application" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="472,249.33333333333334" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tITem]">
+                      <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status Error System" ErrorType="Application" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="484,223" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_2" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tITem]">
                         <ui:SetTransactionStatus.Analytics>
                           <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                         </ui:SetTransactionStatus.Analytics>
@@ -314,23 +320,23 @@
                           <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                         </ui:SetTransactionStatus.Output>
                       </ui:SetTransactionStatus>
-                      <Sequence DisplayName="Sequence Mark Retried fails" sap:VirtualizedContainerService.HintSize="472,1000" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <Sequence DisplayName="Sequence Mark Retried fails" sap:VirtualizedContainerService.HintSize="484,886" sap2010:WorkflowViewState.IdRef="Sequence_7">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item Retries" FilterStrategy="Equals" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="410,144.66666666666666" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tItemRetry]" />
-                        <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="If it's a system, the queue will autoadd a New case so we need to mark them as failed" Condition="[tItemRetry isNot Nothing]" DisplayName="Do While Set Retries" sap:VirtualizedContainerService.HintSize="410,704.6666666666666" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1" MaxIterations="10">
+                        <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item Retries" FilterStrategy="Equals" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="GetQueueItem_1" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tItemRetry]" />
+                        <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="If it's a system, the queue will autoadd a New case so we need to mark them as failed" Condition="[tItemRetry isNot Nothing]" DisplayName="Do While Set Retries" sap:VirtualizedContainerService.HintSize="450,628" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1" MaxIterations="10">
                           <ui:InterruptibleDoWhile.Body>
-                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="376,521.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,449" sap2010:WorkflowViewState.IdRef="Sequence_6">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status Retry" ErrorType="Application" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="334,249.33333333333334" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_3" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tItemRetry]">
+                              <ui:SetTransactionStatus ContinueOnError="{x:Null}" ServiceBaseAddress="{x:Null}" TimeoutMS="{x:Null}" Details="[in_ErrorDetails]" DisplayName="Set Transaction Status Retry" ErrorType="Application" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="382,223" sap2010:WorkflowViewState.IdRef="SetTransactionStatus_3" Reason="[in_ErrorReason]" Status="Failed" TransactionItem="[tItemRetry]">
                                 <ui:SetTransactionStatus.Analytics>
                                   <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                                 </ui:SetTransactionStatus.Analytics>
@@ -338,7 +344,7 @@
                                   <scg:Dictionary x:TypeArguments="x:String, InArgument" />
                                 </ui:SetTransactionStatus.Output>
                               </ui:SetTransactionStatus>
-                              <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item Retry item" FilterStrategy="Equals" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="334,144.66666666666666" sap2010:WorkflowViewState.IdRef="GetQueueItem_2" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tItemRetry]" />
+                              <ui:GetQueueItem ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" DisplayName="Get Transaction Item Retry item" FilterStrategy="Equals" FolderPath="[in_Config(&quot;OrchestratorQueueFolder&quot;).ToString]" sap:VirtualizedContainerService.HintSize="382,166" sap2010:WorkflowViewState.IdRef="GetQueueItem_2" QueueType="[in_QueueNameAdd]" Reference="[in_Reference]" TransactionItem="[tItemRetry]" />
                             </Sequence>
                           </ui:InterruptibleDoWhile.Body>
                           <sap:WorkflowViewStateService.ViewState>
@@ -360,7 +366,7 @@
         </ui:RetryScope>
       </TryCatch.Try>
       <TryCatch.Catches>
-        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="656.6666666666666,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="624,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -371,7 +377,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <r:DeleteItemData DisplayName="DeleteItemData DB" sap:VirtualizedContainerService.HintSize="334,197.33333333333334" sap2010:WorkflowViewState.IdRef="DeleteItemData_1" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemReference="[in_Reference]" />
+            <r:DeleteItemData DisplayName="DeleteItemData DB" sap:VirtualizedContainerService.HintSize="334,192" sap2010:WorkflowViewState.IdRef="DeleteItemData_1" in_Config="[in_Config]" in_ItemDataTable="[in_DatabaseTableName]" in_TransactionItemReference="[in_Reference]" />
           </ActivityAction>
         </Catch>
       </TryCatch.Catches>

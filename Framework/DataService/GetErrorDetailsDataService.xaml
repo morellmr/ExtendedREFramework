@@ -108,7 +108,7 @@
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="GetErrorDetailsDataService" sap:VirtualizedContainerService.HintSize="572,1568" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="GetErrorDetailsDataService" sap:VirtualizedContainerService.HintSize="1207,1383" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="s:String[]" Name="errorCodeArray" />
       <Variable x:TypeArguments="x:Int64" Name="totalrecords" />
@@ -119,8 +119,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message Get Error details" sap:VirtualizedContainerService.HintSize="510,144.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[&quot;Getting error details from data service&quot;]" />
-    <ui:MultipleAssign DisplayName="Multiple Assign Error Code" sap:VirtualizedContainerService.HintSize="510,148" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+    <ui:LogMessage DisplayName="Log Message Get Error details" sap:VirtualizedContainerService.HintSize="502,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[&quot;Getting error details from data service&quot;]" />
+    <ui:MultipleAssign DisplayName="Multiple Assign Error Code" sap:VirtualizedContainerService.HintSize="502,179" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
       <ui:MultipleAssign.AssignOperations>
         <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
           <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
@@ -142,7 +142,7 @@
         </scg:List>
       </ui:MultipleAssign.AssignOperations>
     </ui:MultipleAssign>
-    <uda:QueryEntityRecords x:TypeArguments="r:RPAErrorCodes" ContinueOnError="False" DisplayName="Query Entity Records For Errors" EntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="510,145.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" OutputRecords="[outRecords]" QueriedEntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100" TotalRecords="[totalrecords]">
+    <uda:QueryEntityRecords x:TypeArguments="r:RPAErrorCodes" ContinueOnError="False" DisplayName="Query Entity Records For Errors" EntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="502,172" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" OutputRecords="[outRecords]" QueriedEntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100" TotalRecords="[totalrecords]">
       <uda:QueryEntityRecords.FilterArguments>
         <uda:FilterArgument FilterActivityType="{x:Null}">
           <uda:FilterArgument.Filter>
@@ -171,15 +171,15 @@
         </scg:List>
       </uda:QueryEntityRecords.FilterValues>
     </uda:QueryEntityRecords>
-    <If Condition="[totalRecords &gt; 0]" DisplayName="If Any Records" sap:VirtualizedContainerService.HintSize="510,899.3333333333334" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[totalRecords &gt; 0]" DisplayName="If Any Records" sap:VirtualizedContainerService.HintSize="502,836" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence sap:VirtualizedContainerService.HintSize="476,172.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,165" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign Error Code" sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_1">
+          <Assign DisplayName="Assign Error Code" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_1">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_ErrorDescription]</OutArgument>
             </Assign.To>
@@ -190,14 +190,14 @@
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence sap:VirtualizedContainerService.HintSize="476,542.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,510" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:LogMessage DisplayName="Log Message Code not found" sap:VirtualizedContainerService.HintSize="434,144.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Error Code Not Found&quot;]" />
-          <uda:QueryEntityRecords x:TypeArguments="r:RPAErrorCodes" ContinueOnError="False" DisplayName="Query Entity Records Get Default Error" EntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="434,145.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_2" OutputRecords="[outRecords]" QueriedEntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100" TotalRecords="[totalrecords]">
+          <ui:LogMessage DisplayName="Log Message Code not found" sap:VirtualizedContainerService.HintSize="434,173" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Error Code Not Found&quot;]" />
+          <uda:QueryEntityRecords x:TypeArguments="r:RPAErrorCodes" ContinueOnError="False" DisplayName="Query Entity Records Get Default Error" EntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="434,172" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_2" OutputRecords="[outRecords]" QueriedEntityId="2ba8f074-2bdd-ee11-85f9-0022489f653e" Skip="0" SortAscending="True" SortByField="Id" TimeoutInMs="30000" Top="100" TotalRecords="[totalrecords]">
             <uda:QueryEntityRecords.FilterArguments>
               <uda:FilterArgument FilterActivityType="{x:Null}">
                 <uda:FilterArgument.Filter>
@@ -226,7 +226,7 @@
               </scg:List>
             </uda:QueryEntityRecords.FilterValues>
           </uda:QueryEntityRecords>
-          <Assign DisplayName="Assign Error Code Default" sap:VirtualizedContainerService.HintSize="434,85.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_2">
+          <Assign DisplayName="Assign Error Code Default" sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
             <Assign.To>
               <OutArgument x:TypeArguments="x:String">[out_ErrorDescription]</OutArgument>
             </Assign.To>
