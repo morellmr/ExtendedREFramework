@@ -6,7 +6,8 @@
   "dependencies": {
     "QueueItemExtensions": "[3.1.1]",
     "RPA.002Mail": "[1.1.1]",
-    "RPA.008Database": "[1.5.1]",
+    "RPA.008Database": "[1.5.2]",
+	"RPA.Time": "[1.0.0]",
     "UiPath.Database.Activities": "[1.7.1]",
     "UiPath.DataService.Activities": "[23.10.0]",
     "UiPath.Excel.Activities": "[2.24.1]",
